@@ -6,8 +6,6 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion"
-import { Gopher } from "./components/gopher"
-import { MotorcycleGopher } from "./components/motorcycle"
 import { Particles } from "./Particles"
 import { SortBar } from "./SortBar"
 import { SoundEffects } from "./SoundEffects"

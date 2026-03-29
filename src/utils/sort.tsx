@@ -141,6 +141,75 @@ export function generateBubbleSortSteps(input: number[]): SortStep[] {
   return steps
 }
 
+export function generateInsertionSortSteps(input: number[]): SortStep[] {
+  const arr = [...input]
+  const steps: SortStep[] = []
+  const sorted: number[] = []
+
+  steps.push({
+    array: [...arr],
+    comparing: [],
+    swapping: [],
+    sorted: [...sorted],
+  })
+
+  const n = arr.length
+  for (let i = 1; i < n; i++) {
+    const key = arr[i]
+    let j = i - 1
+
+    steps.push({
+      array: [...arr],
+      comparing: [i],
+      swapping: [],
+      sorted: [...sorted],
+      passIndex: i,
+    })
+
+    while (j >= 0 && arr[j] > key) {
+      steps.push({
+        array: [...arr],
+        comparing: [j, j + 1],
+        swapping: [],
+        sorted: [...sorted],
+        passIndex: i,
+        compareIndex: j,
+      })
+
+      arr[j + 1] = arr[j]
+      steps.push({
+        array: [...arr],
+        comparing: [],
+        swapping: [j, j + 1],
+        sorted: [...sorted],
+        passIndex: i,
+      })
+      j--
+    }
+
+    arr[j + 1] = key
+    sorted.push(i)
+    steps.push({
+      array: [...arr],
+      comparing: [],
+      swapping: [],
+      sorted: [...sorted],
+      description: `${key} 插入到位 🎉`,
+    })
+  }
+
+  const finalSorted = Array.from({ length: n }, (_, i) => i)
+  steps.push({
+    array: [...arr],
+    comparing: [],
+    swapping: [],
+    sorted: finalSorted,
+    description: "排序全部完成 🎉",
+  })
+
+  return steps
+}
+
 export const INITIAL_ARRAY = [64, 34, 25, 12, 22, 8, 90, 45]
 
 export const RAINBOW_COLORS: [string, string][] = [
